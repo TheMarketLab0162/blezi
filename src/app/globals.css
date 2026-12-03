@@ -1,20 +1,56 @@
 @import "tailwindcss";
 
+/* Huisstijl Blèzi: rustig antraciet op wit. Grafiekkleuren volgen een
+   gevalideerd, kleurenblind-veilig palet (vaste volgorde, nooit cyclisch). */
+@theme inline {
+  --color-page: #f6f6f4;
+  --color-surface: #ffffff;
+  --color-ink: #191919;
+  --color-ink-2: #5f5f5d;
+  --color-brand: #343433;
+  --color-line: #e7e7e7;
+  --color-axis: #c2c2c2;
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+  --color-series-3: #00b894;
+  --color-good: #0aac23;
+  --color-good-text: #006c10;
+  --color-warning: #fbb315;
+  --color-serious: #f18a59;
+  --color-critical: #dc3c3d;
+  --color-critical-text: #b3261e;
+}
+
 :root {
   color-scheme: light;
-  --surface: #ffffff;
-  --page: #f6f7f9;
-  --ink: #191919;
-  --ink-2: #666666;
-  --accent: #257de0;
 }
 
 html,
 body {
-  background: var(--page);
-  color: var(--ink);
+  background: var(--color-page);
+  color: var(--color-ink);
 }
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-series-1);
+  outline-offset: 2px;
+}
+
+@media print {
+  aside,
+  nav,
+  footer {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
 }

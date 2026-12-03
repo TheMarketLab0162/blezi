@@ -68,7 +68,7 @@ export function dagreeks(): DagCijfers[] {
     const conversieDip = i < 6 ? 0.78 : 1;
     const conversie = (0.021 + rnd() * 0.006) * conversieDip;
     const orders = Math.max(1, Math.round(bezoekers * conversie));
-    const aov = 84 + rnd() * 22;
+    const aov = 62 + rnd() * 20;
     const omzet = Math.round(orders * aov);
     reeks.push({
       datum: isoDag(d),
@@ -93,14 +93,14 @@ export const kanaalVerdeling = [
 ];
 
 export const producten: ProductCijfers[] = [
-  { sku: "BLZ-1001", naam: "Starterset Basis", omzet: 18420, stuks: 214, voorraad: 86, conversie: 3.4, trend: 12 },
-  { sku: "BLZ-1004", naam: "Premium bundel", omzet: 15980, stuks: 98, voorraad: 12, conversie: 2.8, trend: 24 },
-  { sku: "BLZ-2010", naam: "Navulling 3-pack", omzet: 11250, stuks: 375, voorraad: 540, conversie: 5.1, trend: 4 },
-  { sku: "BLZ-1007", naam: "Cadeaubox", omzet: 9310, stuks: 133, voorraad: 41, conversie: 2.2, trend: 31 },
-  { sku: "BLZ-3002", naam: "Accessoireset", omzet: 6140, stuks: 205, voorraad: 300, conversie: 3.9, trend: -3 },
-  { sku: "BLZ-2015", naam: "Navulling 6-pack", omzet: 4870, stuks: 88, voorraad: 7, conversie: 2.6, trend: 9 },
-  { sku: "BLZ-3010", naam: "Reisetui", omzet: 2210, stuks: 74, voorraad: 160, conversie: 1.4, trend: -18 },
-  { sku: "BLZ-1012", naam: "Limited edition", omzet: 1480, stuks: 19, voorraad: 3, conversie: 0.9, trend: -26 },
+  { sku: "BLZ-SK-M", naam: "Starterkit Medium", omzet: 18240, stuks: 240, voorraad: 86, conversie: 3.4, trend: 12 },
+  { sku: "BLZ-EYE-BN", naam: "Brown Eyes Natural Eye Make-up Set", omzet: 13990, stuks: 200, voorraad: 12, conversie: 2.8, trend: 24 },
+  { sku: "BLZ-PAL-NUDE", naam: "Nude Eyeshadow Palette", omzet: 11660, stuks: 220, voorraad: 140, conversie: 3.1, trend: 4 },
+  { sku: "BLZ-FACE", naam: "Face Palette: Setting Powder + Bronzer", omzet: 9390, stuks: 190, voorraad: 41, conversie: 2.6, trend: 31 },
+  { sku: "BLZ-BROW", naam: "Tinted Brow Fix", omzet: 6270, stuks: 220, voorraad: 300, conversie: 4.2, trend: -3 },
+  { sku: "BLZ-PAL-FEST", naam: "Festive Eyeshadow Palette", omzet: 5830, stuks: 110, voorraad: 7, conversie: 2.9, trend: 46 },
+  { sku: "BLZ-BRUSH", naam: "Make-up Brush Set", omzet: 2970, stuks: 30, voorraad: 160, conversie: 1.4, trend: -18 },
+  { sku: "BLZ-PMK", naam: "Perfect Match Kit: Build your own", omzet: 1500, stuks: 60, voorraad: 3, conversie: 1.1, trend: -26 },
 ];
 
 export const retourredenen: Retourreden[] = [
@@ -126,18 +126,18 @@ export function taken(): Taak[] {
     { id: "t2", titel: "Feedback op Meta-advertenties Q1 naar bureau", module: "bureau", eigenaar: "Jij", deadline: dagOffset(0), prioriteit: "middel", status: "open" },
     { id: "t3", titel: "Nieuwsbrief december finaal goedkeuren", module: "campagnes", eigenaar: "Jij", deadline: dagOffset(1), prioriteit: "hoog", status: "open" },
     { id: "t4", titel: "Verlaten-winkelwagenflow herstellen (API-fout)", module: "crm", eigenaar: "Freelancer Sanne", deadline: dagOffset(1), prioriteit: "hoog", status: "bezig" },
-    { id: "t5", titel: "Nabestelling Premium bundel bevestigen", module: "partners", eigenaar: "Leverancier Nordpak", deadline: dagOffset(2), prioriteit: "middel", status: "wacht" },
+    { id: "t5", titel: "Nabestelling Brown Eyes Natural Set bevestigen", module: "partners", eigenaar: "Productiepartner", deadline: dagOffset(2), prioriteit: "middel", status: "wacht" },
     { id: "t6", titel: "Weekrapport naar eigenaar sturen", module: "verbeteren", eigenaar: "Jij", deadline: dagOffset(3), prioriteit: "middel", status: "open" },
     { id: "t7", titel: "Briefing voorjaarscampagne opstellen", module: "bureau", eigenaar: "Jij", deadline: dagOffset(5), prioriteit: "laag", status: "open" },
-    { id: "t8", titel: "Productfoto's Cadeaubox opleveren", module: "partners", eigenaar: "Fotograaf Daan", deadline: dagOffset(-1), prioriteit: "middel", status: "open" },
+    { id: "t8", titel: "Productfoto's Festive Palette opleveren", module: "partners", eigenaar: "Fotograaf Daan", deadline: dagOffset(-1), prioriteit: "middel", status: "open" },
   ];
 }
 
 export function briefings(): Briefing[] {
   return [
     { id: "b1", titel: "Kerstcampagne Google Shopping", kanaal: "Google Ads", doel: "Omzet Q4 +20%", budget: 6500, deadline: dagOffset(-12), kpi: "ROAS ≥ 5", status: "in uitvoering" },
-    { id: "b2", titel: "Retargeting Meta – cadeaus", kanaal: "Meta Ads", doel: "Herhaalbezoekers converteren", budget: 2800, deadline: dagOffset(-5), kpi: "CPA ≤ €18", status: "opgeleverd" },
-    { id: "b3", titel: "SEO-landingspagina's cadeaugidsen", kanaal: "SEO", doel: "Organisch verkeer +15%", budget: 1900, deadline: dagOffset(9), kpi: "Top-10 op 8 zoektermen", status: "verstuurd" },
+    { id: "b2", titel: "Retargeting Meta – kerstsets", kanaal: "Meta Ads", doel: "Herhaalbezoekers converteren", budget: 2800, deadline: dagOffset(-5), kpi: "CPA ≤ €18", status: "opgeleverd" },
+    { id: "b3", titel: "SEO-landingspagina's make-up 50+", kanaal: "SEO", doel: "Organisch verkeer +15%", budget: 1900, deadline: dagOffset(9), kpi: "Top-10 op 8 zoektermen", status: "verstuurd" },
     { id: "b4", titel: "Voorjaarscampagne 2027", kanaal: "Google + Meta", doel: "Nieuwe klanten", budget: 8000, deadline: dagOffset(30), kpi: "200 nieuwe klanten", status: "concept" },
     { id: "b5", titel: "Black Friday", kanaal: "Google + Meta + e-mail", doel: "Piekomzet", budget: 9000, deadline: dagOffset(-8), kpi: "ROAS ≥ 6", status: "geëvalueerd" },
   ];
@@ -147,7 +147,7 @@ export const bureauCampagnes: BureauCampagne[] = [
   { naam: "Shopping – alle producten", kanaal: "Google Ads", spend: 3820, budget: 4500, roas: 5.6, doelRoas: 5, cpa: 14.2, ctr: 1.9 },
   { naam: "Search – merk", kanaal: "Google Ads", spend: 610, budget: 700, roas: 11.4, doelRoas: 8, cpa: 6.1, ctr: 9.8 },
   { naam: "Search – generiek", kanaal: "Google Ads", spend: 1540, budget: 1400, roas: 3.1, doelRoas: 4, cpa: 27.5, ctr: 3.2 },
-  { naam: "Retargeting – cadeaus", kanaal: "Meta Ads", spend: 1320, budget: 1400, roas: 4.2, doelRoas: 4, cpa: 17.3, ctr: 1.4 },
+  { naam: "Retargeting – kerstsets", kanaal: "Meta Ads", spend: 1320, budget: 1400, roas: 4.2, doelRoas: 4, cpa: 17.3, ctr: 1.4 },
   { naam: "Prospecting – lookalike", kanaal: "Meta Ads", spend: 1890, budget: 1600, roas: 1.9, doelRoas: 3, cpa: 38.4, ctr: 0.8 },
 ];
 
@@ -173,7 +173,7 @@ export function campagnes(): Campagne[] {
     { id: "k1", naam: "Black Friday-week", type: "actie", start: dagOffset(-14), eind: dagOffset(-8), kanalen: ["E-mail", "Google", "Meta"], eigenaar: "Jij", status: "afgerond", omzet: 31800 },
     { id: "k2", naam: "Sinterklaas last-minute", type: "seizoen", start: dagOffset(-6), eind: dagOffset(2), kanalen: ["E-mail", "Meta"], eigenaar: "Jij", status: "live" },
     { id: "k3", naam: "Nieuwsbrief december", type: "e-mail", start: dagOffset(2), eind: dagOffset(2), kanalen: ["E-mail"], eigenaar: "Jij", status: "in voorbereiding" },
-    { id: "k4", naam: "Kerstcadeaus – gratis inpakken", type: "actie", start: dagOffset(5), eind: dagOffset(20), kanalen: ["E-mail", "Google", "Meta", "Site"], eigenaar: "Bureau", status: "in voorbereiding" },
+    { id: "k4", naam: "Kerstcadeaus – gratis Beautybag", type: "actie", start: dagOffset(5), eind: dagOffset(20), kanalen: ["E-mail", "Google", "Meta", "Site"], eigenaar: "Bureau", status: "in voorbereiding" },
     { id: "k5", naam: "Uitverkoop januari", type: "korting", start: dagOffset(30), eind: dagOffset(45), kanalen: ["E-mail", "Site"], eigenaar: "Jij", status: "gepland" },
     { id: "k6", naam: "Valentijn", type: "seizoen", start: dagOffset(65), eind: dagOffset(73), kanalen: ["E-mail", "Meta", "Instagram"], eigenaar: "Bureau", status: "gepland" },
     { id: "k7", naam: "Voorjaarscollectie", type: "social", start: dagOffset(85), eind: dagOffset(110), kanalen: ["Instagram", "Meta", "Google"], eigenaar: "Bureau", status: "gepland" },
@@ -236,7 +236,7 @@ export function partners(): Partner[] {
     { id: "p1", naam: "Online marketingbureau", soort: "bureau", rol: "SEA, social ads, rapportage", contact: "accountmanager", status: "risico", opTijd: 82, kwaliteit: 3.5, budgetMaand: 9600, besteedMaand: 9180, openFacturen: 1 },
     { id: "p2", naam: "Freelancer Sanne", soort: "freelancer", rol: "E-mail en CRM-automatisering", contact: "e-mail / Slack", status: "op schema", opTijd: 95, kwaliteit: 4.6, budgetMaand: 1800, besteedMaand: 1240, openFacturen: 0 },
     { id: "p3", naam: "Fotograaf Daan", soort: "freelancer", rol: "Productfotografie", contact: "telefoon", status: "achter", opTijd: 64, kwaliteit: 4.4, budgetMaand: 1200, besteedMaand: 800, openFacturen: 1 },
-    { id: "p4", naam: "Nordpak", soort: "leverancier", rol: "Verpakking en bundels", contact: "inkoop", status: "op schema", opTijd: 91, kwaliteit: 4.0, budgetMaand: 14000, besteedMaand: 11200, openFacturen: 2 },
+    { id: "p4", naam: "Productiepartner", soort: "leverancier", rol: "Productie make-up en sets", contact: "inkoop", status: "op schema", opTijd: 91, kwaliteit: 4.0, budgetMaand: 14000, besteedMaand: 11200, openFacturen: 2 },
     { id: "p5", naam: "Fulfilmentpartner", soort: "partner", rol: "Opslag, pick & pack, verzending", contact: "klantenservice", status: "op schema", opTijd: 97, kwaliteit: 4.2, budgetMaand: 6200, besteedMaand: 5950, openFacturen: 1 },
     { id: "p6", naam: "Webdeveloper", soort: "freelancer", rol: "Shop-onderhoud en snelheid", contact: "ticket", status: "risico", opTijd: 78, kwaliteit: 4.1, budgetMaand: 2400, besteedMaand: 2650, openFacturen: 0 },
   ];
@@ -245,9 +245,9 @@ export function partners(): Partner[] {
 export function partnerOpdrachten(): PartnerOpdracht[] {
   return [
     { partner: "Webdeveloper", opdracht: "Checkoutfout bij betalen achteraf oplossen", deadline: dagOffset(1), budget: 450, status: "bezig" },
-    { partner: "Fotograaf Daan", opdracht: "Productfoto's Cadeaubox (12 stuks)", deadline: dagOffset(-1), budget: 600, status: "open" },
+    { partner: "Fotograaf Daan", opdracht: "Productfoto's Festive Palette (12 stuks)", deadline: dagOffset(-1), budget: 600, status: "open" },
     { partner: "Freelancer Sanne", opdracht: "Verlaten-winkelwagenflow herstellen", deadline: dagOffset(1), budget: 240, status: "bezig" },
-    { partner: "Nordpak", opdracht: "Nabestelling Premium bundel (300 st.)", deadline: dagOffset(2), budget: 9800, status: "wacht" },
+    { partner: "Productiepartner", opdracht: "Nabestelling Brown Eyes Natural Set (300 st.)", deadline: dagOffset(2), budget: 9800, status: "wacht" },
     { partner: "Online marketingbureau", opdracht: "Nieuwe Meta-creatives prospecting", deadline: dagOffset(4), budget: 900, status: "open" },
     { partner: "Webdeveloper", opdracht: "Afbeeldingen comprimeren (snelheid)", deadline: dagOffset(10), budget: 380, status: "open" },
   ];
@@ -268,7 +268,7 @@ export function verbeteringen(): Verbetering[] {
 export function besluiten(): Besluit[] {
   return [
     { datum: dagOffset(-3), besluit: "Meta-prospectingbudget terug naar €1.400/maand", door: "Eigenaar", waarom: "ROAS 1,9 bij doel 3" },
-    { datum: dagOffset(-10), besluit: "Gratis-verzendgrens testen op €50", door: "Eigenaar + jij", waarom: "AOV ligt rond €95, drempel van €75 werkt nauwelijks" },
+    { datum: dagOffset(-10), besluit: "Gratis-verzendgrens testen op €50", door: "Eigenaar + jij", waarom: "AOV ligt rond €72, drempel van €75 werkt nauwelijks" },
     { datum: dagOffset(-21), besluit: "Fulfilmentcontract verlengd met 12 maanden", door: "Eigenaar", waarom: "97% op tijd, tarief gelijk gebleven" },
   ];
 }
@@ -285,7 +285,7 @@ export function processen(): Proces[] {
 }
 
 export const koppelingen: Koppeling[] = [
-  { bron: "webshop", naam: "Webshop (orders, producten)", gekoppeld: false, levert: "Omzet, orders, AOV, retouren" },
+  { bron: "webshop", naam: "Shopify (orders, producten)", gekoppeld: false, levert: "Omzet, orders, AOV, retouren" },
   { bron: "ga4", naam: "Google Analytics 4", gekoppeld: false, levert: "Bezoekers, kanalen, funnel" },
   { bron: "search-console", naam: "Google Search Console", gekoppeld: false, levert: "Klikken, vertoningen, posities" },
   { bron: "google-ads", naam: "Google Ads", gekoppeld: false, levert: "Spend, ROAS, CPA" },
